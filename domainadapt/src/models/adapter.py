@@ -51,3 +51,4 @@ def load_finetuned_adapter(
     model = PeftModel.from_pretrained(base_model, str(path), is_trainable=is_trainable)
     model.eval()
     return model
+

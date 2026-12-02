@@ -45,3 +45,4 @@ class SFTDataCollator:
             "attention_mask": torch.stack(batch_attention_mask),
             "labels": torch.stack(batch_labels),
         }
+

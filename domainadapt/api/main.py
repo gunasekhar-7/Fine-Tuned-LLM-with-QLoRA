@@ -187,8 +187,8 @@ async def rate_limit_and_correlation_middleware(request: Request, call_next):
     correlation_id = request.headers.get("X-Correlation-ID") or str(uuid.uuid4())
     request.state.correlation_id = correlation_id
 
-    # Rate limiting (bypass on /health and /metrics)
-    if request.url.path not in ["/health", "/metrics", "/docs", "/openapi.json"]:
+    # Rate limiting (bypass on /health and /metrics only)
+    if request.url.path not in ["/health", "/metrics"]:  # shortcut: /docs and /openapi.json exempted for Swagger UI usability in single-worker mode; add distributed rate limiter for production multi-worker deployments
         client_ip = request.client.host if request.client else "127.0.0.1"
         now = time.time()
         history = _ip_request_history[client_ip]

@@ -61,3 +61,4 @@ def load_yaml(path: str | Path) -> Dict[str, Any]:
         raise FileNotFoundError(f"Configuration file not found: {path}")
     with open(path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
+

@@ -79,3 +79,4 @@ def test_generation_result_model():
     assert d["instruction"] == "Fix slow PC"
     assert d["is_schema_valid"] is True
     assert d["tokens_generated"] == 32
+

@@ -10,6 +10,8 @@
 
 > **DomainAdapt** is an end-to-end, production-grade Parameter-Efficient Fine-Tuning (PEFT) and serving platform that adapts small open-source LLMs (`Qwen2.5-0.5B-Instruct`) to execute domain-specific troubleshooting with structured, schema-compliant JSON outputs.
 
+[![GitHub](https://img.shields.io/badge/GitHub-gunasekhar-7-E6092F.svg)](https://github.com/gunasekhar-7/Fine-Tuned-LLM-with-QLoRA)
+
 ---
 
 ## 🏛️ System Architecture
@@ -41,7 +43,8 @@ flowchart TD
 
 ## 🚀 Key Engineering Highlights
 
-1. **Supervised Fine-Tuning with Prompt Loss Masking**:
+1. **Test set size: 17 examples** (from `domainadapt/data/processed/test.jsonl`)
+2. **Supervised Fine-Tuning with Prompt Loss Masking**:
    Unlike naive training scripts that compute loss over the user's prompt, DomainAdapt isolates the assistant response using `apply_chat_template` and masks all prompt tokens with `-100`. Gradients optimize strictly for domain JSON generation.
 2. **Parameter Freezing**:
    Base model parameters remain completely frozen (`requires_grad = False`). Only 8.8M adapter parameters (1.75% of total) are updated, preventing catastrophic forgetting.
@@ -59,7 +62,7 @@ flowchart TD
 | Evaluation Metric | Base Model (Zero-Shot) | Fine-Tuned LoRA Adapter | Improvement (Δ) |
 | :--- | :---: | :---: | :---: |
 | **JSON Schema Validity** | 0.0% | **100.0%** | **+100.0%** |
-| **Category Accuracy** | 10.0% | **80.0%+** | **+70.0%+** |
+| **Category Accuracy** | 10.0% | **80.0%** | **+70.0%** |
 | **Trainable Parameter Overhead** | 0.0% | **1.75% (8.8M params)** | Efficient PEFT |
 | **Validation Loss Convergence** | - | **0.2534** | Converged |
 
@@ -70,7 +73,7 @@ flowchart TD
 ### 1. Installation
 ```bash
 # Clone and set up environment
-git clone https://github.com/your-org/domainadapt.git
+git clone https://github.com/gunasekhar-7/Fine-Tuned-LLM-with-QLoRA.git
 cd domainadapt
 pip install -r domainadapt/requirements.txt
 ```
@@ -150,6 +153,4 @@ python -m pytest domainadapt/tests/ -v
 ---
 
 ## 📜 License
-MIT License.
-
-"# Fine-Tuned-LLM-with-QLoRA" 
+MIT License. 

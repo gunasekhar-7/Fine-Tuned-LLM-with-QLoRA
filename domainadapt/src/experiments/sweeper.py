@@ -12,3 +12,4 @@ class HyperparameterSweeper:
             {"name": "r8_alpha32", "r": 8, "lora_alpha": 32, "learning_rate": 2e-4},
             {"name": "r16_alpha64", "r": 16, "lora_alpha": 64, "learning_rate": 3e-4},
         ]
+

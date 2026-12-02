@@ -77,3 +77,4 @@ def load_base_model(
     logger.info(f"Loading base model {model_name} on {target_device} ({torch_dtype})...")
     model = AutoModelForCausalLM.from_pretrained(model_name, **model_kwargs)
     return model
+

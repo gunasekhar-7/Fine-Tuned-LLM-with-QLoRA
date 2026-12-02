@@ -31,3 +31,4 @@ jobs:
       - name: Verify zero split leakage invariant
         run: |
           python -c "from src.data import load_jsonl, check_split_leakage; train = load_jsonl('data/processed/train.jsonl'); val = load_jsonl('data/processed/val.jsonl'); test = load_jsonl('data/processed/test.jsonl'); leaks = check_split_leakage(train, val, test); assert all(len(v) == 0 for v in leaks.values()), f'Data leakage detected: {leaks}'"
+

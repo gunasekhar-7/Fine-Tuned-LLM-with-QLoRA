@@ -133,3 +133,4 @@ class DomainInferenceEngine:
             self.generate(inst, max_new_tokens=max_new_tokens, temperature=temperature)
             for inst in instructions
         ]
+

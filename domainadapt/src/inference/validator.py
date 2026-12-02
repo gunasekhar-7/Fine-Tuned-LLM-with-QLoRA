@@ -54,3 +54,4 @@ def validate_domain_json(data: Optional[Dict[str, Any]]) -> Tuple[bool, Optional
         return True, payload, ""
     except ValidationError as err:
         return False, None, str(err)
+

@@ -18,3 +18,4 @@ def setup_logger(name: str = "domainadapt", level: int = logging.INFO) -> loggin
         logger.addHandler(handler)
         logger.propagate = False
     return logger
+

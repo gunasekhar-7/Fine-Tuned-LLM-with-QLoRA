@@ -68,3 +68,4 @@ def compute_schema_metrics(
         "p50_latency_ms": round(float(np.percentile(latencies, 50)) if latencies else 0.0, 2),
         "p95_latency_ms": round(float(np.percentile(latencies, 95)) if latencies else 0.0, 2),
     }
+

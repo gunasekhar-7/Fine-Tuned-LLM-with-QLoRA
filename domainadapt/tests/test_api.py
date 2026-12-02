@@ -44,3 +44,4 @@ def test_correlation_id_propagation():
     custom_id = "test-corr-id-12345"
     response = client.get("/health", headers={"X-Correlation-ID": custom_id})
     assert response.headers.get("X-Correlation-ID") == custom_id
+

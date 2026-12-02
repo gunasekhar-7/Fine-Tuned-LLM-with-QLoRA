@@ -177,3 +177,4 @@ if st.button("🚀 Generate Diagnosis & Action Plan", type="primary"):
                 )
             else:
                 st.info("Train an adapter using `python domainadapt/scripts/train.py` to enable fine-tuned outputs.")
+
